@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VidPressor launcher background (variant A): convex orange stone with a gloss on top and a darker rim at the bottom. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stone body -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="38" android:centerY="30" android:gradientRadius="88">
+                <item android:offset="0" android:color="#FFFFE45C" />
+                <item android:offset="0.35" android:color="#FFFFB52A" />
+                <item android:offset="0.72" android:color="#FFFF7A1C" />
+                <item android:offset="1" android:color="#FFC9420E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Darker rim at the bottom -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="50" android:endX="0" android:endY="92">
+                <item android:offset="0" android:color="#007A1E00" />
+                <item android:offset="1" android:color="#737A1E00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Gloss on top -->
+    <path android:pathData="M20,34 C28,19 80,19 88,34 C76,27 32,27 20,34z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="18" android:endX="0" android:endY="56">
+                <item android:offset="0" android:color="#73FFFFFF" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
