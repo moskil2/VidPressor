@@ -4,13 +4,14 @@
 
 <h1 align="center">VidPressor</h1>
 
-VidPressor makes videos on your Android phone smaller, so they fit in a message, an e-mail or
-the storage you have left. Everything happens on the phone: the app has no internet access, no
+VidPressor compresses many videos at once on your Android phone, so they fit in a message, an
+e-mail or the storage you have left. Everything happens on the phone: the app has no internet access, no
 ads, no accounts and no tracking.
 
 ## Features
 
-- Compress one video or a whole queue of videos, one after another, also in the background
+- Compress many videos at once: pick several files, set them all with one tap (quality or target
+  size) and let the queue run, also in the background
 - Quality presets (High, Medium, Low) you can edit to your liking
 - Target size presets, for example 25 MB for e-mail, and your own sizes
 - Video settings: codec, resolution and framerate
