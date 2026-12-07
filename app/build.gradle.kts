@@ -29,8 +29,8 @@ android {
         applicationId = "app.spotrobotics.vidpressor"
         minSdk = 24
         targetSdk = 37
-        versionCode = 14
-        versionName = "0.1.4"
+        versionCode = 15
+        versionName = "0.1.5"
         // Shown as "Build" in the hamburger menu, like OnlyMusic.
         val stamp = SimpleDateFormat("yyyyMMddHHmm").format(Date())
         buildConfigField("String", "BUILD_STAMP", "\"$stamp\"")

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+- The start screen no longer shows how much storage you have saved. The matching switch in
+  Settings was removed.
+
 ## 0.1.4
 - Smaller app: the APK is 16.4 MB instead of 25.5 MB. The full Material icon library is no longer
   bundled (the 12 icons the app needs are included directly) and an unused font was removed.

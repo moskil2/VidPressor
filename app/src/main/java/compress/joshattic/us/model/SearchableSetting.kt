@@ -146,7 +146,6 @@ fun rememberSearchableSettings(
         settings.add(SearchableSetting(outputLocationResetTitle, outputLocationResetSubtitle, displayTitle, "display", Icons.Default.Tune, onNavigateToDisplay))
         settings.add(SearchableSetting(showBitrate, showBitrateSubtitle, displayTitle, "display", Icons.Default.Tune, onNavigateToDisplay))
         settings.add(SearchableSetting(bitrateUnitMbps, bitrateUnitSubtitle, displayTitle, "display", Icons.Default.Tune, onNavigateToDisplay))
-        settings.add(SearchableSetting(showStorageSavedTitle, showStorageSavedSubtitle, displayTitle, "display", Icons.Default.Tune, onNavigateToDisplay))
         settings.add(SearchableSetting(showTargetSizePresetTitle, showTargetSizePresetSubtitle, displayTitle, "display", Icons.Default.Tune, onNavigateToDisplay))
 
         // 3. Video

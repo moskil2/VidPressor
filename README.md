@@ -38,6 +38,10 @@ ads, no accounts and no tracking.
 |---|---|---|
 | <img src="screenshots/compressing.jpg" width="200" alt="Compressing" /> | <img src="screenshots/menu.jpg" width="200" alt="Menu" /> | <img src="screenshots/settings.jpg" width="200" alt="Settings" /> |
 
+| History | History details |
+|---|---|
+| <img src="screenshots/history.jpg" width="200" alt="Compression history" /> | <img src="screenshots/history-details.jpg" width="200" alt="Details of one file in the history" /> |
+
 ## Download
 
 Coming soon to Google Play.
@@ -79,6 +83,10 @@ Bugs, ideas and questions: [Issues](../../issues) or the form at
 [spotrobotics.app/support](https://spotrobotics.app/support/).
 
 ## Changelog
+
+### 0.1.5
+- The start screen no longer shows how much storage you have saved. The matching switch in
+  Settings was removed.
 
 ### 0.1.4
 - Smaller app: the APK is 16.4 MB instead of 25.5 MB. The full Material icon library is no longer

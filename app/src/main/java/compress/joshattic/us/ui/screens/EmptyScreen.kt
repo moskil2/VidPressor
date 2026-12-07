@@ -82,22 +82,6 @@ fun EmptyScreen(
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            if (showStorageSaved && totalSaved != "0.0 MB" && totalSaved != "0 MB") {
-                val full = stringResource(R.string.total_saved, totalSaved)
-                val at = full.indexOf(totalSaved)
-                Text(
-                    text = buildAnnotatedString {
-                        if (at < 0) append(full) else {
-                            append(full.substring(0, at))
-                            withStyle(SpanStyle(color = VidColors.AccentText, fontWeight = FontWeight.SemiBold)) { append(totalSaved) }
-                            append(full.substring(at + totalSaved.length))
-                        }
-                    },
-                    fontSize = 12.5.sp,
-                    textAlign = TextAlign.Center,
-                    color = compress.joshattic.us.ui.theme.VidPalette.text3
-                )
-            }
         }
         // History of finished compressions, at the bottom of the main screen, coloured like the "+" tile.
         val historyShape = RoundedCornerShape(50)
