@@ -259,14 +259,14 @@ fun InfoDialog(
                              Icon(
                                  imageVector = Icons.Outlined.Warning,
                                  contentDescription = "Software Encoding Warning",
-                                 tint = Color(0xFFFBC02D), // Yellow
+                                 tint = compress.joshattic.us.ui.theme.VidPalette.warning(Color(0xFFFBC02D)), // Yellow
                                  modifier = Modifier.size(12.dp)
                              )
                              Spacer(modifier = Modifier.width(2.dp))
                              Text(
                                  "Software Encoding",
                                  style = MaterialTheme.typography.bodySmall,
-                                 color = Color(0xFFFBC02D)
+                                 color = compress.joshattic.us.ui.theme.VidPalette.warning(Color(0xFFFBC02D))
                              )
                          }
                       }

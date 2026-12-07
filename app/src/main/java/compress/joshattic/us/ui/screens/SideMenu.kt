@@ -34,6 +34,9 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,22 +63,26 @@ import compress.joshattic.us.BuildConfig
 import compress.joshattic.us.R
 import compress.joshattic.us.ui.components.VidColors
 import compress.joshattic.us.ui.components.VidIcons
+import compress.joshattic.us.ui.components.vidMenuBackground
+import compress.joshattic.us.ui.theme.VidPalette
 
 private const val CONTACT_EMAIL = "tomasz.pieczara@gazeta.pl"
 private const val WEBSITE = "spotrobotics.app"
 private const val SUPPORT_FORM_URL = "https://spotrobotics.app/support/"
 private const val PRIVACY_URL = "https://spotrobotics.app/vidpressor/privacy.html"
 
-// Fixed menu colours (OnlyMusic look), independent of the app theme.
-private val MenuText = Color(0xFFF0EAF2)
-private val MenuText2 = Color(0xFFB9AEC4)
-private val MenuText3 = Color(0xFF9C90A8)
-private val MenuCard = Color(0xD91A1120)
-private val MenuLine = Color(0xFF2E2236)
+// Menu colours (OnlyMusic look), dark or light as chosen in Settings.
+private val MenuText: Color @Composable get() = VidPalette.text
+private val MenuText2: Color @Composable get() = VidPalette.text2
+private val MenuText3: Color @Composable get() = VidPalette.text3
+private val MenuCard: Color @Composable get() = VidPalette.card
+private val MenuLine: Color @Composable get() = VidPalette.line
 
 /** "Vid" + "Pressor" with the orange gradient from the icon. */
 @Composable
 fun VidWordmark(size: TextUnit, modifier: Modifier = Modifier, color: Color = MenuText) {
+    // Always "Vid" + "Pressor" left to right, also in right-to-left languages (Arabic).
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Row(modifier) {
         Text("Vid", fontSize = size, fontWeight = FontWeight.SemiBold, color = color)
         Text(
@@ -86,6 +93,7 @@ fun VidWordmark(size: TextUnit, modifier: Modifier = Modifier, color: Color = Me
                 brush = Brush.horizontalGradient(listOf(VidColors.Yellow, VidColors.Red))
             )
         )
+    }
     }
 }
 
@@ -108,7 +116,7 @@ fun SideMenu(
             Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = progress }
-                .background(Color(0xAD08040A))
+                .background(VidPalette.scrim)
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
         )
         Column(
@@ -118,11 +126,7 @@ fun SideMenu(
                 .graphicsLayer { translationX = -(1f - progress) * size.width }
                 .shadow(24.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
                 .clip(shape)
-                .drawBehind {
-                    drawRect(Brush.verticalGradient(listOf(Color(0xFF1E1218), Color(0xFF22100F), Color(0xFF2A1210))))
-                    drawRect(Brush.radialGradient(listOf(Color(0x47FF9A1F), Color.Transparent), Offset(size.width * 0.2f, size.height * 0.12f), size.width * 0.9f))
-                    drawRect(Brush.radialGradient(listOf(Color(0x33FF5A1F), Color.Transparent), Offset(size.width * 0.8f, size.height * 0.92f), size.width))
-                }
+                .vidMenuBackground()
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()

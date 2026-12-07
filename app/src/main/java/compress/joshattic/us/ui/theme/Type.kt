@@ -12,28 +12,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import compress.joshattic.us.R
 
-val GoogleSansFlex = FontFamily(
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.Thin,
-         variationSettings = FontVariation.Settings(FontVariation.weight(100))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.ExtraLight,
-         variationSettings = FontVariation.Settings(FontVariation.weight(200))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.Light,
-         variationSettings = FontVariation.Settings(FontVariation.weight(300))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.Normal,
-         variationSettings = FontVariation.Settings(FontVariation.weight(400))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.Medium,
-         variationSettings = FontVariation.Settings(FontVariation.weight(480))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.SemiBold,
-         variationSettings = FontVariation.Settings(FontVariation.weight(540))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.Bold,
-         variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.ExtraBold,
-         variationSettings = FontVariation.Settings(FontVariation.weight(650))),
-    Font(resId = R.font.google_sans_flex, weight = FontWeight.Black,
-         variationSettings = FontVariation.Settings(FontVariation.weight(700))),
-)
+// Google Sans Flex (2.4 MB) removed in 0.1.4: it was defined but no screen used it. File kept in C:/TEMP/VidPressor/nieuzywane/.
 
-/** Inter (same as OnlyMusic and the hamburger menu), Latin with Polish letters; other scripts fall back to the system font. */
 val Inter = FontFamily(
     Font(R.font.inter_regular, FontWeight.Normal),
     Font(R.font.inter_medium, FontWeight.Medium),

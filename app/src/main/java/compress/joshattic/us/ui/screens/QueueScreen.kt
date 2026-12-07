@@ -24,8 +24,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
+import compress.joshattic.us.ui.icons.ExpandLess
+import compress.joshattic.us.ui.icons.ExpandMore
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -61,6 +61,7 @@ import compress.joshattic.us.model.QualityPreset
 import compress.joshattic.us.model.QueueItem
 import compress.joshattic.us.model.getLocalizedLabel
 import compress.joshattic.us.model.QueueStatus
+import compress.joshattic.us.ui.components.VideoThumbnail
 import compress.joshattic.us.utils.formatFileSize
 
 @Composable
@@ -199,6 +200,7 @@ private fun QueueItemCard(
                         .clickable(enabled = isDraft, onClick = onOpen),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    VideoThumbnail(uri = item.uri, modifier = Modifier.padding(end = 12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = item.name ?: item.uri.lastPathSegment ?: "",

@@ -11,6 +11,8 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import compress.joshattic.us.ui.CompressorApp
 import compress.joshattic.us.ui.theme.CompressorTheme
@@ -18,6 +20,11 @@ import compress.joshattic.us.viewmodel.CompressorViewModel
 
 class MainActivity : ComponentActivity() {
     private val viewModel by viewModels<CompressorViewModel>()
+
+    /** Android 12 and older: show the language picked with the flag button. */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(compress.joshattic.us.utils.AppLanguage.wrap(newBase))
+    }
 
     private fun handleShareIntent(intent: Intent?) {
         if (intent == null || intent.type?.startsWith("video/") != true) {
@@ -58,17 +65,18 @@ class MainActivity : ComponentActivity() {
             requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         }
         
-        // Always dark: light status and navigation bar icons.
-        enableEdgeToEdge(
-            statusBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-        )
+        // Dark or light look as chosen in Settings, applied before the first frame.
+        val startDark = getSharedPreferences("compressor_prefs", MODE_PRIVATE)
+            .getBoolean(CompressorViewModel.PREF_DARK_MODE, true)
+        applyLook(startDark)
 
         // Handle the initial share intent. Later shares arrive through onNewIntent.
         handleShareIntent(intent)
 
         setContent {
-            CompressorTheme {
+            val dark = viewModel.uiState.collectAsState().value.darkMode
+            LaunchedEffect(dark) { applyLook(dark) }
+            CompressorTheme(dark = dark) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -76,6 +84,24 @@ class MainActivity : ComponentActivity() {
                     CompressorApp(viewModel)
                 }
             }
+        }
+    }
+
+    /**
+     * Status and navigation bar icons (light icons on dark, dark icons on light), window background,
+     * and on Android 13+ the start screen of the next launch, so no other colour flashes at start.
+     */
+    private fun applyLook(dark: Boolean) {
+        val transparent = android.graphics.Color.TRANSPARENT
+        val style = if (dark) {
+            androidx.activity.SystemBarStyle.dark(transparent)
+        } else {
+            androidx.activity.SystemBarStyle.light(transparent, transparent)
+        }
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+        window.setBackgroundDrawableResource(if (dark) R.color.vp_background else R.color.vp_background_light)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            splashScreen.setSplashScreenTheme(if (dark) R.style.Theme_Compressor else R.style.Theme_Compressor_Light)
         }
     }
 

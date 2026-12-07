@@ -146,6 +146,10 @@
     <string name="basic_info_header">Basic Info</string>
     <string name="display_settings_title">General</string>
     <string name="general_settings_title">General</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="appearance_light">Light</string>
+    <string name="language_content_desc">Language</string>
     <string name="settings_content_desc">Settings</string>
     <string name="back">Back</string>
 
@@ -326,4 +330,21 @@
     <string name="open_support_form">Open support form →</string>
     <string name="copyright">Copyright &amp; license</string>
     <string name="copyright_text">© 2026 Tomasz Pieczara. VidPressor is free software: you can redistribute and modify it under the terms of the GNU General Public License version 3. It comes without any warranty. VidPressor is based on Compressor by JoshAtticus, licensed under the MIT License (Copyright (c) 2026 JoshAtticus).</string>
+    <string name="theme_toggle_content_desc">Switch light / dark mode</string>
+    <string name="history_button">History</string>
+    <string name="history_title">Compression history</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_empty">No compressions yet</string>
+    <string name="history_saved_to">Saved to</string>
+    <string name="history_not_saved">Not saved</string>
+    <string name="history_date">Date</string>
+    <string name="history_compress_time">Compression time</string>
+    <string name="history_codec">Codec</string>
+    <string name="history_quality">Quality</string>
+    <string name="history_resolution">Resolution</string>
+    <string name="history_fps">FPS</string>
+    <string name="history_bitrate">Bitrate</string>
+    <string name="history_audio">Audio</string>
+    <string name="history_audio_removed">removed</string>
+    <string name="history_video_length">Video length</string>
 </resources>

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.outlined.WarningAmber
+import compress.joshattic.us.ui.icons.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -39,7 +39,7 @@ import compress.joshattic.us.viewmodel.CompressorViewModel
 @Composable
 fun TargetSizeWarning(state: CompressorUiState, viewModel: CompressorViewModel) {
     var showDialog by remember { mutableStateOf(false) }
-    val warningColor = Color(0xFFF2B233)
+    val warningColor = compress.joshattic.us.ui.theme.VidPalette.warning(Color(0xFFF2B233))
 
     OutlinedButton(
         onClick = { showDialog = true },

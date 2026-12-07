@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import compress.joshattic.us.ui.components.VidWordmarkSqueezed
 import compress.joshattic.us.R
 import compress.joshattic.us.model.QueueItem
 import compress.joshattic.us.ui.screens.ConfigScreen
@@ -106,6 +107,7 @@ fun CompressorApp(viewModel: CompressorViewModel) {
         }
     }
 
+    var historyOpen by remember { mutableStateOf(false) }
     val isSettingsOpen = currentSettingsDestination != null
     val canHandleBack = isSettingsOpen || state.selectedUri != null
 
@@ -263,6 +265,7 @@ fun CompressorApp(viewModel: CompressorViewModel) {
                             SettingsDestination.MAIN -> SettingsScreen(
                                 state = state,
                                 onBack = { currentSettingsDestination = null },
+                                onSetDarkMode = { viewModel.setDarkMode(it) },
                                 onNavigateToAbout = {
                                     deviceInfoBack = SettingsDestination.MAIN
                                     currentSettingsDestination = SettingsDestination.ABOUT
@@ -340,13 +343,14 @@ fun CompressorApp(viewModel: CompressorViewModel) {
                         topBar = {
                             CenterAlignedTopAppBar(
                                 title = {
-                                    VidWordmark(26.sp, color = MaterialTheme.colorScheme.onSurface)
+                                    VidWordmarkSqueezed(32.5.sp, color = MaterialTheme.colorScheme.onSurface)
                                 },
                                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                                     containerColor = MaterialTheme.colorScheme.background
                                 ),
                                 navigationIcon = {
                                     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+                                    androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                                     VidRoundButton(
                                         icon = VidIcons.Menu,
                                         description = stringResource(R.string.menu_content_desc),
@@ -355,9 +359,23 @@ fun CompressorApp(viewModel: CompressorViewModel) {
                                         haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                                         sideMenuOpen = true
                                     }
+                                    // Sun / moon right of the hamburger: switches light and dark directly.
+                                    VidRoundButton(
+                                        icon = if (state.darkMode) VidIcons.Sun else VidIcons.MoonPlain,
+                                        description = stringResource(R.string.theme_toggle_content_desc),
+                                        modifier = Modifier.padding(start = 10.dp)
+                                    ) {
+                                        haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                        viewModel.setDarkMode(!state.darkMode)
+                                    }
+                                    }
                                 },
                                 actions = {
                                     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+                                    // Language (flag) left of the gear.
+                                    compress.joshattic.us.ui.components.VidLanguageButton(
+                                        modifier = Modifier.padding(end = 10.dp)
+                                    )
                                     VidRoundButton(
                                         icon = VidIcons.Gear,
                                         description = stringResource(R.string.settings_content_desc),
@@ -390,7 +408,8 @@ fun CompressorApp(viewModel: CompressorViewModel) {
                                     0 -> EmptyScreen(
                                         totalSaved = state.formattedTotalSaved,
                                         showStorageSaved = state.showStorageSaved,
-                                        onPick = { launchPicker() }
+                                        onPick = { launchPicker() },
+                                        onOpenHistory = { historyOpen = true }
                                     )
                                     1 -> QueueScreen(
                                         items = queue,
@@ -424,6 +443,17 @@ fun CompressorApp(viewModel: CompressorViewModel) {
                     }
                 }
             }
+        }
+    }
+
+    // History of finished compressions: whole screen over the main screen.
+    androidx.compose.animation.AnimatedVisibility(
+        visible = historyOpen && currentSettingsDestination == null,
+        enter = slideInVertically { h -> h } + fadeIn(),
+        exit = slideOutVertically { h -> h } + fadeOut()
+    ) {
+        VidMenuStyle {
+            compress.joshattic.us.ui.screens.HistoryScreen(onBack = { historyOpen = false })
         }
     }
 

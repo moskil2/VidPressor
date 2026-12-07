@@ -64,6 +64,8 @@ data class CompressorUiState(
     val supportedCodecs: List<String> = emptyList(),
     val appInfoVersion: String = BuildConfig.VERSION_NAME,
     val showWhatsNewDialog: Boolean = false,
+    /** VidPressor look: true = dark (default), false = light. */
+    val darkMode: Boolean = true,
     val showBitrate: Boolean = false,
     val useMbps: Boolean = false,
     val showStorageSaved: Boolean = true,

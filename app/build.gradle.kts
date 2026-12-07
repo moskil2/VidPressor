@@ -29,8 +29,8 @@ android {
         applicationId = "app.spotrobotics.vidpressor"
         minSdk = 24
         targetSdk = 37
-        versionCode = 9
-        versionName = "0.0.9"
+        versionCode = 14
+        versionName = "0.1.4"
         // Shown as "Build" in the hamburger menu, like OnlyMusic.
         val stamp = SimpleDateFormat("yyyyMMddHHmm").format(Date())
         buildConfigField("String", "BUILD_STAMP", "\"$stamp\"")
@@ -86,7 +86,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons.extended)
+    // Small core icon set only; the 12 other icons are in ui/icons/MaterialIconsLocal.kt (extended set removed in 0.1.4, about 37 MB of code).
+    implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.effect)

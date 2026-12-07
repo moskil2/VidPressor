@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -24,11 +26,11 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.MusicNote
+import compress.joshattic.us.ui.icons.Movie
+import compress.joshattic.us.ui.icons.MusicNote
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import compress.joshattic.us.ui.icons.Tune
+import compress.joshattic.us.ui.icons.BookmarkBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -76,6 +78,7 @@ import compress.joshattic.us.utils.scaleOnPress
 fun SettingsScreen(
     state: CompressorUiState,
     onBack: () -> Unit,
+    onSetDarkMode: (Boolean) -> Unit,
     onNavigateToAbout: () -> Unit,
     onNavigateToDisplay: () -> Unit,
     onNavigateToPresets: () -> Unit,
@@ -104,6 +107,10 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 14.dp, vertical = 8.dp)
         ) {
+            // First: dark / light look.
+            AppearanceCard(dark = state.darkMode, onSetDarkMode = onSetDarkMode, haptics = haptics)
+            Spacer(modifier = Modifier.height(7.dp))
+
             run {
                 val generalAndPresets = listOf(
                     SearchableSetting(
@@ -151,6 +158,91 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
         }
+    }
+}
+
+/** Dark / light choice: same card as the categories, with a two-option switch on the right. */
+@Composable
+private fun AppearanceCard(
+    dark: Boolean,
+    onSetDarkMode: (Boolean) -> Unit,
+    haptics: androidx.compose.ui.hapticfeedback.HapticFeedback
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = VidMenuCard
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(13.dp))
+                    .background(VidColors.SoftBadge),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    imageVector = VidIcons.Moon,
+                    contentDescription = null,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            Text(
+                text = stringResource(R.string.appearance_title),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .padding(3.dp)
+            ) {
+                AppearanceOption(stringResource(R.string.appearance_dark), selected = dark) {
+                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    onSetDarkMode(true)
+                }
+                AppearanceOption(stringResource(R.string.appearance_light), selected = !dark) {
+                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    onSetDarkMode(false)
+                }
+            }
+        }
+    }
+}
+
+/** One option of the dark / light switch: orange gradient when chosen. */
+@Composable
+private fun AppearanceOption(label: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(9.dp)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .then(if (selected) Modifier.background(Brush.linearGradient(VidColors.Gradient), shape) else Modifier)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = if (selected) Color(0xFF1A0F06) else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1
+        )
     }
 }
 

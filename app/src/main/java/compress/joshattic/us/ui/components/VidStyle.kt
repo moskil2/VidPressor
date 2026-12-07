@@ -28,15 +28,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import compress.joshattic.us.R
 import compress.joshattic.us.ui.theme.MenuTypography
+import compress.joshattic.us.ui.theme.VidPalette
 
-/** Card colour of the hamburger menu (slightly see-through over the menu background). */
-val VidMenuCard = Color(0xD91A1120)
+/** Card colour of the hamburger menu (slightly see-through over the menu background), dark or light. */
+val VidMenuCard: Color @Composable get() = VidPalette.card
 
-/** Background of the hamburger menu: dark brown-orange gradient with two soft orange glows. */
-fun Modifier.vidMenuBackground(): Modifier = drawBehind {
-    drawRect(Brush.verticalGradient(listOf(Color(0xFF1E1218), Color(0xFF22100F), Color(0xFF2A1210))))
-    drawRect(Brush.radialGradient(listOf(Color(0x47FF9A1F), Color.Transparent), Offset(size.width * 0.2f, size.height * 0.12f), size.width * 0.9f))
-    drawRect(Brush.radialGradient(listOf(Color(0x33FF5A1F), Color.Transparent), Offset(size.width * 0.8f, size.height * 0.92f), size.width))
+/** Background of the hamburger menu: brown-orange gradient (dark) or peach gradient (light) with two soft orange glows. */
+@Composable
+fun Modifier.vidMenuBackground(): Modifier {
+    val base = VidPalette.menuBase
+    return drawBehind {
+        drawRect(Brush.verticalGradient(base))
+        drawRect(Brush.radialGradient(listOf(Color(0x47FF9A1F), Color.Transparent), Offset(size.width * 0.2f, size.height * 0.12f), size.width * 0.9f))
+        drawRect(Brush.radialGradient(listOf(Color(0x33FF5A1F), Color.Transparent), Offset(size.width * 0.8f, size.height * 0.92f), size.width))
+    }
 }
 
 /** Settings screens use the menu's text sizes. */
@@ -57,6 +62,24 @@ fun VidRoundButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
+    VidRoundButton(modifier = modifier, onClick = onClick) {
+        Icon(
+            imageVector = icon,
+            contentDescription = description,
+            tint = VidPalette.text,
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+/** The same round button with any content inside (e.g. the language flag). */
+@Composable
+fun VidRoundButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    val fill = VidPalette.roundButton
     IconButton(
         onClick = onClick,
         modifier = modifier
@@ -66,19 +89,14 @@ fun VidRoundButton(
             .drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        colors = listOf(Color(0xFF2E1F3A), Color(0xFF180F20)),
+                        colors = fill,
                         center = Offset(size.width * 0.35f, size.height * 0.30f),
                         radius = size.width * 0.8f
                     )
                 )
             }
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = description,
-            tint = Color(0xFFF0EAF2),
-            modifier = Modifier.size(22.dp)
-        )
+        content()
     }
 }
 
@@ -99,7 +117,7 @@ fun VidSettingsHeader(title: String?, onBack: () -> Unit) {
         }
         if (title != null) {
             Spacer(Modifier.width(12.dp))
-            Text(title, fontSize = 21.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFF0EAF2))
+            Text(title, fontSize = 21.sp, fontWeight = FontWeight.SemiBold, color = VidPalette.text)
         }
     }
 }

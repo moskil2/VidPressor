@@ -22,7 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
@@ -355,14 +354,14 @@ fun AboutScreen(
                                     Icon(
                                         imageVector = Icons.Outlined.Warning,
                                         contentDescription = stringResource(R.string.software_encoding),
-                                        tint = Color(0xFFFFB300),
+                                        tint = compress.joshattic.us.ui.theme.VidPalette.warning(Color(0xFFFFB300)),
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         text = stringResource(R.string.software_encoding),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Color(0xFFFFB300),
+                                        color = compress.joshattic.us.ui.theme.VidPalette.warning(Color(0xFFFFB300)),
                                         fontWeight = FontWeight.Bold
                                     )
                                 }

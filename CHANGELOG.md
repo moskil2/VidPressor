@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.4
+- Smaller app: the APK is 16.4 MB instead of 25.5 MB. The full Material icon library is no longer
+  bundled (the 12 icons the app needs are included directly) and an unused font was removed.
+- History: "Clear history" is now a button in the bottom right corner of the history screen.
+
+## 0.1.3
+- History opens on its own full screen. Each file shows a thumbnail, its name with extension and
+  the size before and after (for example 100 MB → 10 MB, -90%).
+- Tap a file to show or hide its details: where the compressed file was saved, date, compression
+  time, codec, quality, resolution and frame rate before and after, bitrate, audio and video
+  length. The values are recorded when the compression finishes.
+- Larger History button on the start screen, in the same colours as the "+" button.
+
+## 0.1.2
+- Queue: a thumbnail of each video next to its check box.
+- New VidPressor wordmark in the top bar: the letters of "Pressor" get narrower, as if the word
+  were being compressed.
+- Sun / moon button next to the menu button switches between light and dark mode.
+- Language list: country flags and more compact rows.
+- History: the last 100 compressions with name, size before and after, codec, quality and
+  resolution. Kept only on the phone; "Clear history" removes it.
+
+## 0.1.1
+- The language button shows the flag of the current language's country.
+
+## 0.1.0
+- Language button next to the settings gear: choose from 20 languages. New: Dutch, French, Hindi,
+  Indonesian, Italian, Polish, Thai, Turkish, Ukrainian and Vietnamese. Without a choice the app
+  follows the phone's language.
+- Light mode (Settings, Appearance), kept after closing the app.
+- Arabic: the VidPressor name is always written left to right and the arrows are mirrored.
+- Queue texts that were still in English are now translated in all the existing languages.
+
 ## 0.0.9
 - Removed the "What's new" window.
 - Removed the links to the original author's GitHub and donation page from the app. The bug

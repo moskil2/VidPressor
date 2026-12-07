@@ -112,6 +112,8 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
         private const val PREF_CUSTOM_OUTPUT_TREE_URI = "custom_output_tree_uri"
         private const val PREF_CUSTOM_OUTPUT_FOLDER_NAME = "custom_output_folder_name"
         private const val PREF_SAVED_VERSION_CODE = "saved_app_version_code"
+        /** Read also by MainActivity before the first frame, so the window starts in the right look. */
+        const val PREF_DARK_MODE = "dark_mode"
         private const val PREF_FILENAME_SEGMENTS = "filename_segments_v2"
         private const val DEFAULT_FILENAME_SEGMENTS = "token:original_name|token:compressed"
         private val CURRENT_VERSION_CODE = BuildConfig.VERSION_CODE
@@ -121,6 +123,7 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
 
     init {
         val saved = prefs.getLong("total_saved_bytes", 0L)
+        val darkMode = prefs.getBoolean(PREF_DARK_MODE, true)
         val showBitrate = prefs.getBoolean("show_bitrate", false)
         val useMbps = prefs.getBoolean("use_mbps", false)
         val showStorageSaved = prefs.getBoolean("show_storage_saved", true)
@@ -152,6 +155,7 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
 
         _uiState.update { it.copy(
             totalSavedBytes = saved, 
+            darkMode = darkMode,
             showBitrate = showBitrate, 
             useMbps = useMbps,
             showStorageSaved = showStorageSaved,
@@ -1053,6 +1057,12 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    /** Dark or light look, chosen at the top of Settings. */
+    fun setDarkMode(dark: Boolean) {
+        prefs.edit { putBoolean(PREF_DARK_MODE, dark) }
+        _uiState.update { it.copy(darkMode = dark) }
+    }
+
     fun toggleShowBitrate() {
         _uiState.update { 
             val newValue = !it.showBitrate
@@ -1493,6 +1503,7 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
         var forcedMime: String? = null
         var extraWarnings = emptyList<String>()
         var allowFallback = true
+        val startMs = android.os.SystemClock.elapsedRealtime()
         while (exportItem(item.id, state, forcedMime, extraWarnings, allowFallback)) {
             // HEVC muxer failure: retry once with H.264.
             forcedMime = MimeTypes.VIDEO_H264
@@ -1500,11 +1511,100 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
             allowFallback = false
         }
         val finished = CompressionQueue.get(item.id) ?: return
+        if (finished.status == QueueStatus.DONE) {
+            val elapsed = android.os.SystemClock.elapsedRealtime() - startMs
+            withContext(Dispatchers.IO) { recordHistory(app, finished, state, elapsed) }
+        }
         val canAutoSave = !_uiState.value.customOutputTreeUri.isNullOrBlank() ||
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
         if (finished.status == QueueStatus.DONE && !finished.isLargerThanOriginal && canAutoSave) {
             saveQueueItem(finished.id)
         }
+    }
+
+    /** Adds a finished item to the history screen (values of this moment, kept only on the phone). */
+    private fun recordHistory(app: Application, item: QueueItem, state: CompressorUiState, elapsedMs: Long) {
+        try {
+            val outPath = item.outputPath ?: return
+            var outW = 0; var outH = 0; var outBitrate = 0; var outFps = 0f; var hasAudio = false
+            val retriever = android.media.MediaMetadataRetriever()
+            try {
+                retriever.setDataSource(outPath)
+                outW = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
+                outH = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
+                val rot = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+                if (rot == 90 || rot == 270) { val t = outW; outW = outH; outH = t }
+                outBitrate = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_BITRATE)?.toIntOrNull() ?: 0
+                hasAudio = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == "yes"
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    val frames = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toLongOrNull() ?: 0L
+                    val dur = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                    if (frames > 0 && dur > 0) outFps = frames * 1000f / dur
+                }
+            } catch (_: Exception) {
+            } finally {
+                try { retriever.release() } catch (_: Exception) {}
+            }
+            var outMime = ""
+            val extractor = android.media.MediaExtractor()
+            try {
+                extractor.setDataSource(outPath)
+                for (i in 0 until extractor.trackCount) {
+                    val mime = extractor.getTrackFormat(i).getString(android.media.MediaFormat.KEY_MIME) ?: continue
+                    if (mime.startsWith("video/")) { outMime = mime; break }
+                }
+            } catch (_: Exception) {
+            } finally {
+                try { extractor.release() } catch (_: Exception) {}
+            }
+            val audioKbps = when {
+                state.removeAudio || !hasAudio -> -1
+                state.audioBitrate > 0 -> state.audioBitrate / 1000
+                state.originalAudioBitrate > 0 -> state.originalAudioBitrate / 1000
+                else -> 0
+            }
+            val time = System.currentTimeMillis()
+            compress.joshattic.us.utils.CompressionHistory.add(
+                app,
+                compress.joshattic.us.utils.HistoryEntry(
+                    time = time,
+                    name = state.originalName ?: item.name ?: File(outPath).name,
+                    originalSize = state.originalSize,
+                    outputSize = item.outputSize,
+                    videoMime = outMime,
+                    preset = state.activePreset.name,
+                    targetSizeMb = state.targetSizeMb,
+                    outputHeight = outH,
+                    queueId = item.id,
+                    compressMs = elapsedMs,
+                    inWidth = state.originalWidth,
+                    inHeight = state.originalHeight,
+                    inFps = state.originalFps,
+                    outWidth = outW,
+                    outFps = outFps,
+                    outBitrate = outBitrate,
+                    audioKbps = audioKbps,
+                    videoDurationMs = state.durationMs,
+                    thumbPath = compress.joshattic.us.utils.CompressionHistory.saveThumbnail(app, item.uri, time)
+                )
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    /** Readable save location for the history: "Movies/VidPressor/name.mp4" or the chosen folder + name. */
+    private fun savedLocation(treeUri: String?, targetName: String): String {
+        if (!treeUri.isNullOrBlank()) {
+            val folder = try {
+                android.provider.DocumentsContract.getTreeDocumentId(Uri.parse(treeUri))
+            } catch (_: Exception) { null }
+            // "primary:Download/Clips" -> "Download/Clips"; other volumes keep their prefix.
+            val readable = folder?.let { if (it.startsWith("primary:")) it.removePrefix("primary:") else it }
+            return if (readable.isNullOrBlank()) targetName else "$readable/$targetName"
+        }
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) Environment.DIRECTORY_MOVIES + "/VidPressor/" + targetName
+        else targetName
     }
 
     /** Saves a finished queue item to the configured location (custom folder or Photos). */
@@ -1525,8 +1625,12 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
                     app.getString(R.string.error_file_lost)
                 } else {
                     val targetName = compressedOutputFileName(nameState)
-                    if (!treeUri.isNullOrBlank()) writeToCustomTree(app, file, Uri.parse(treeUri), targetName)
+                    val result = if (!treeUri.isNullOrBlank()) writeToCustomTree(app, file, Uri.parse(treeUri), targetName)
                     else writeToGallery(app, file, targetName)
+                    if (result == null) {
+                        compress.joshattic.us.utils.CompressionHistory.setSavedPath(app, id, savedLocation(treeUri, targetName))
+                    }
+                    result
                 }
             }
             CompressionQueue.update(id) { it.copy(isSaving = false, saved = error == null, saveError = error) }
@@ -1544,6 +1648,11 @@ class CompressorViewModel(application: Application) : AndroidViewModel(applicati
                     context.contentResolver.openOutputStream(targetUri)?.use { out ->
                         File(path).inputStream().use { input -> input.copyTo(out, COPY_BUFFER_BYTES) }
                     }
+                    val where = try {
+                        android.provider.DocumentsContract.getDocumentId(targetUri)
+                            .let { if (it.startsWith("primary:")) it.removePrefix("primary:") else it }
+                    } catch (_: Exception) { targetUri.lastPathSegment ?: targetUri.toString() }
+                    compress.joshattic.us.utils.CompressionHistory.setSavedPath(app, id, where)
                     null
                 } catch (e: Exception) {
                     e.printStackTrace()

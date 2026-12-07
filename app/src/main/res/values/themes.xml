@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- VidPressor is always dark (OnlyMusic palette). -->
+    <!-- VidPressor dark look (OnlyMusic palette), default. Light look below, chosen in Settings. -->
     <style name="Theme.Compressor" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/vp_background</item>
         <item name="android:colorAccent">@color/vp_accent</item>
+    </style>
+
+    <!-- Light look: start screen on Android 13+ after the user picked "Light" in Settings. -->
+    <style name="Theme.Compressor.Light" parent="Theme.Compressor">
+        <item name="android:windowBackground">@color/vp_background_light</item>
     </style>
 </resources>

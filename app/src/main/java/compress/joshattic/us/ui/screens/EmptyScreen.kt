@@ -5,6 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,7 +41,8 @@ import compress.joshattic.us.ui.components.VidColors
 fun EmptyScreen(
     totalSaved: String,
     showStorageSaved: Boolean = true,
-    onPick: () -> Unit
+    onPick: () -> Unit,
+    onOpenHistory: () -> Unit = {}
 ) {
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val tileShape = RoundedCornerShape(34.dp)
@@ -90,9 +95,40 @@ fun EmptyScreen(
                     },
                     fontSize = 12.5.sp,
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF9C90A8)
+                    color = compress.joshattic.us.ui.theme.VidPalette.text3
                 )
             }
+        }
+        // History of finished compressions, at the bottom of the main screen, coloured like the "+" tile.
+        val historyShape = RoundedCornerShape(50)
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 28.dp)
+                .height(56.dp)
+                .shadow(18.dp, historyShape, ambientColor = VidColors.Red, spotColor = VidColors.Red)
+                .clip(historyShape)
+                .background(Brush.linearGradient(VidColors.Gradient))
+                .clickable {
+                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    onOpenHistory()
+                }
+                .padding(horizontal = 28.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                compress.joshattic.us.ui.components.VidIcons.History,
+                contentDescription = null,
+                tint = Color(0xFF1A0F06),
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                stringResource(R.string.history_button),
+                color = Color(0xFF1A0F06),
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }

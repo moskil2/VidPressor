@@ -28,6 +28,11 @@ import kotlinx.coroutines.launch
  * continues with the screen off or the app in the background.
  */
 class CompressionService : Service() {
+    /** Android 12 and older: notification texts in the language picked with the flag button. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(compress.joshattic.us.utils.AppLanguage.wrap(newBase))
+    }
+
     companion object {
         private const val CHANNEL_ID = "compression_queue"
         private const val NOTIFICATION_ID = 1001
