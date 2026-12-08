@@ -175,7 +175,7 @@
     <string name="default_audio_volume">Standaard audiovolume</string>
     <string name="reset_video_defaults">Video-instellingen herstellen</string>
     <string name="reset_audio_defaults">Audio-instellingen herstellen</string>
-    <string name="add_to_queue">Toevoegen aan wachtrij</string>
+    <string name="add_to_queue">Deze starten</string>
     <string name="select_videos">Kies een of meer video\'s om te comprimeren</string>
     <string name="queue_add_videos">Video\'s toevoegen</string>
     <string name="queue_clear_finished">Voltooide wissen</string>

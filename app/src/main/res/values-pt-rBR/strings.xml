@@ -275,7 +275,7 @@
     <string name="copyright_text">© 2026 Tomasz Pieczara. O VidPressor é software livre: você pode redistribuí-lo e modificá-lo nos termos da GNU General Public License versão 3. Ele é fornecido sem nenhuma garantia. O VidPressor é baseado no Compressor de JoshAtticus, licenciado sob a Licença MIT (Copyright (c) 2026 JoshAtticus).</string>
 
     <!-- Queue -->
-    <string name="add_to_queue">Adicionar à fila</string>
+    <string name="add_to_queue">Iniciar este</string>
     <string name="select_videos">Selecione um ou mais vídeos para comprimir</string>
     <string name="queue_add_videos">Adicionar vídeos</string>
     <string name="queue_clear_finished">Remover concluídos</string>

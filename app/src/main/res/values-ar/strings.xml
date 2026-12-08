@@ -275,7 +275,7 @@
     <string name="copyright_text">© 2026 Tomasz Pieczara. VidPressor برنامج حر: يمكنك إعادة توزيعه وتعديله وفق شروط رخصة GNU العمومية العامة الإصدار 3. يُقدَّم دون أي ضمان. يعتمد VidPressor على Compressor من JoshAtticus، المرخّص بموجب رخصة MIT (Copyright (c) 2026 JoshAtticus).</string>
 
     <!-- Queue -->
-    <string name="add_to_queue">إضافة إلى قائمة الانتظار</string>
+    <string name="add_to_queue">ابدأ هذا</string>
     <string name="select_videos">اختر فيديو واحدًا أو أكثر لضغطه</string>
     <string name="queue_add_videos">إضافة فيديوهات</string>
     <string name="queue_clear_finished">إزالة المكتملة</string>

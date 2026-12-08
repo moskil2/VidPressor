@@ -278,7 +278,7 @@
     <string name="whats_new_2_desc">Cleared out more bugs to make VidPressor as stable as ever</string>
 
     <!-- Queue -->
-    <string name="add_to_queue">Add to Queue</string>
+    <string name="add_to_queue">Start this one</string>
     <string name="select_videos">Select one or more videos to compress</string>
     <string name="queue_title">Queue</string>
     <string name="queue_add_videos">Add Videos</string>

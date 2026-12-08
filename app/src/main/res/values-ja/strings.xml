@@ -275,7 +275,7 @@
     <string name="copyright_text">© 2026 Tomasz Pieczara. VidPressor はフリーソフトウェアです。GNU General Public License バージョン 3 の条件に従って再配布および改変できます。いかなる保証もありません。VidPressor は JoshAtticus による Compressor (MIT ライセンス、Copyright (c) 2026 JoshAtticus) をもとにしています。</string>
 
     <!-- Queue -->
-    <string name="add_to_queue">キューに追加</string>
+    <string name="add_to_queue">これを開始</string>
     <string name="select_videos">圧縮する動画を1本以上選択</string>
     <string name="queue_add_videos">動画を追加</string>
     <string name="queue_clear_finished">完了したものを削除</string>

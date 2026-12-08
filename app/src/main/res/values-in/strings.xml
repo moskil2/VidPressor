@@ -175,7 +175,7 @@
     <string name="default_audio_volume">Volume audio default</string>
     <string name="reset_video_defaults">Atur ulang pengaturan video</string>
     <string name="reset_audio_defaults">Atur ulang pengaturan audio</string>
-    <string name="add_to_queue">Tambahkan ke antrean</string>
+    <string name="add_to_queue">Mulai yang ini</string>
     <string name="select_videos">Pilih satu atau beberapa video untuk dikompres</string>
     <string name="queue_add_videos">Tambah video</string>
     <string name="queue_clear_finished">Hapus yang selesai</string>

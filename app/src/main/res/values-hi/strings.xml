@@ -175,7 +175,7 @@
     <string name="default_audio_volume">डिफ़ॉल्ट ऑडियो वॉल्यूम</string>
     <string name="reset_video_defaults">वीडियो सेटिंग्स रीसेट करें</string>
     <string name="reset_audio_defaults">ऑडियो सेटिंग्स रीसेट करें</string>
-    <string name="add_to_queue">कतार में जोड़ें</string>
+    <string name="add_to_queue">इसे शुरू करें</string>
     <string name="select_videos">कंप्रेस करने के लिए एक या ज़्यादा वीडियो चुनें</string>
     <string name="queue_add_videos">वीडियो जोड़ें</string>
     <string name="queue_clear_finished">पूरे हुए हटाएँ</string>

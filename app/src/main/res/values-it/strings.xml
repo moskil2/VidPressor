@@ -175,7 +175,7 @@
     <string name="default_audio_volume">Volume audio predefinito</string>
     <string name="reset_video_defaults">Ripristina impostazioni video</string>
     <string name="reset_audio_defaults">Ripristina impostazioni audio</string>
-    <string name="add_to_queue">Aggiungi alla coda</string>
+    <string name="add_to_queue">Avvia questo</string>
     <string name="select_videos">Scegli uno o più video da comprimere</string>
     <string name="queue_add_videos">Aggiungi video</string>
     <string name="queue_clear_finished">Rimuovi completati</string>

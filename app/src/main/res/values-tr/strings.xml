@@ -175,7 +175,7 @@
     <string name="default_audio_volume">Varsayılan ses düzeyi</string>
     <string name="reset_video_defaults">Video ayarlarını sıfırla</string>
     <string name="reset_audio_defaults">Ses ayarlarını sıfırla</string>
-    <string name="add_to_queue">Kuyruğa ekle</string>
+    <string name="add_to_queue">Bunu başlat</string>
     <string name="select_videos">Sıkıştırmak için bir veya daha fazla video seçin</string>
     <string name="queue_add_videos">Video ekle</string>
     <string name="queue_clear_finished">Bitenleri temizle</string>

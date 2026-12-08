@@ -175,7 +175,7 @@
     <string name="default_audio_volume">Âm lượng mặc định</string>
     <string name="reset_video_defaults">Đặt lại thiết lập video</string>
     <string name="reset_audio_defaults">Đặt lại thiết lập âm thanh</string>
-    <string name="add_to_queue">Thêm vào hàng đợi</string>
+    <string name="add_to_queue">Bắt đầu mục này</string>
     <string name="select_videos">Chọn một hoặc nhiều video để nén</string>
     <string name="queue_add_videos">Thêm video</string>
     <string name="queue_clear_finished">Xóa mục đã xong</string>

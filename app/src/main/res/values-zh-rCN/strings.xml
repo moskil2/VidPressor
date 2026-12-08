@@ -275,7 +275,7 @@
     <string name="copyright_text">© 2026 Tomasz Pieczara. VidPressor 是自由软件:您可以根据 GNU 通用公共许可证第 3 版的条款重新分发和修改它。本软件不提供任何担保。VidPressor 基于 JoshAtticus 的 Compressor,采用 MIT 许可证 (Copyright (c) 2026 JoshAtticus)。</string>
 
     <!-- Queue -->
-    <string name="add_to_queue">加入队列</string>
+    <string name="add_to_queue">开始这个</string>
     <string name="select_videos">选择一个或多个要压缩的视频</string>
     <string name="queue_add_videos">添加视频</string>
     <string name="queue_clear_finished">清除已完成</string>
