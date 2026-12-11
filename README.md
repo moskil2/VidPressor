@@ -21,7 +21,6 @@ ads, no accounts and no tracking.
 - Thumbnails of the videos in the queue
 - History of the last 100 compressions: size before and after, where the file was saved,
   compression time and settings, kept only on the phone
-- Shows how much storage you have saved
 - Light and dark mode, switched with one tap
 - Device and codec information, with workarounds for devices with known encoder issues
 - Available in 20 languages: English, Arabic, Chinese (Simplified and Traditional), Dutch, French,
@@ -44,7 +43,7 @@ ads, no accounts and no tracking.
 
 ## Download
 
-Coming soon to Google Play.
+Get it on Google Play: https://play.google.com/store/apps/details?id=app.spotrobotics.vidpressor
 
 ## Privacy
 
