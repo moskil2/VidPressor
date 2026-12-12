@@ -4,20 +4,22 @@
 
 <h1 align="center">VidPressor</h1>
 
-VidPressor compresses many videos at once on your Android phone, so they fit in a message, an
-e-mail or the storage you have left. Everything happens on the phone: the app has no internet access, no
-ads, no accounts and no tracking.
+VidPressor is a free video compressor for Android that works fully offline and has no limits. It
+makes video files smaller, so they fit in a message, an e-mail or your phone's storage. No ads, no
+account, no tracking.
+
+**[Get it on Google Play](https://play.google.com/store/apps/details?id=app.spotrobotics.vidpressor)**
 
 ## Features
 
-- Compress many videos at once: pick several files, set them all with one tap (quality or target
-  size) and let the queue run, also in the background
+- Compress a video to a chosen quality (High, Medium, Low) or a target size, for example 25 MB for e-mail
 - Quality presets (High, Medium, Low) you can edit to your liking
 - Target size presets, for example 25 MB for e-mail, and your own sizes
 - Video settings: codec, resolution and framerate
 - Audio settings: bitrate, volume, or remove the audio track
 - File name builder: put the original name, date, resolution, preset and more in the new file name
 - Save automatically to Photos (Movies/VidPressor) or to a folder you choose, or share right away
+- Option: compress several videos in one queue, also in the background
 - Thumbnails of the videos in the queue
 - History of the last 100 compressions: size before and after, where the file was saved,
   compression time and settings, kept only on the phone
